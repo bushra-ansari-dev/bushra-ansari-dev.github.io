@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bushra Ansari, Snowflake Data Engineer with 7+ years of experience. SnowPro Core and Advanced Data Engineer certified. Snowflake migrations, dbt pipelines, data quality and governance. Open to relocation.">
+<meta property="og:title" content="Bushra Ansari – Snowflake Data Engineer">
+<meta property="og:description" content="7+ years in data engineering. SnowPro Core and Advanced Data Engineer. Snowflake migrations, dbt, data quality and governance across pharma, banking, insurance and healthcare.">
+<meta property="og:type" content="website">
+<title>Bushra Ansari – Snowflake Data Engineer</title>
+<meta name="claude:search" content="A dark, bold one-page portfolio website for a Snowflake data engineer. A huge blue gradient name heading and a glowing blue 3D data warehouse drawing open the page, followed by scrolling strips of data-themed tiles, an animated data flow diagram from sources through the warehouse to reports, impact figures, an about section with text that lights up as you scroll, a white numbered services list, stacking project cards, experience with a grouped toolkit, a migration process, writing topics and contact. A sticky menu and reading progress bar appear on scroll. Similar to a 3D creator or agency portfolio landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident personal portfolio, bold and dark like a 3D creator's landing page
+   IDEA a data warehouse rendered as a glowing 3D object; data flows past in scrolling strips
+   PICTURE a stacked-cylinder warehouse in blue light, centred in the hero
+   COLOUR #0C0C0C ground, #D7E2EA ink, ice-to-sky-to-navy blue gradients (#a8e6ff, #29B5E8, #11567F); white services band
+   TYPE Kanit 900 display, Kanit 300-500 text
+   LAYOUT nav row, full-width name, object centred over it, tagline left, contact right; phone keeps the same order */
+:root{color-scheme:dark;--bg:#0C0C0C;--ink:#D7E2EA;--mute:#8a96a0;--v:#29B5E8;--p:#11567F;--o:#1b8fc4}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--bg)}
+html{scroll-padding-top:20px}
+body{color:var(--ink);font:400 16px/1.6 Kanit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.hh{background:linear-gradient(180deg,#a8e6ff 0%,#29B5E8 50%,#1677b3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.big{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.02em;text-align:center;font-size:clamp(2rem,5.5vw,76px)}
+.fade{opacity:0;transform:translate(var(--fx,0),var(--fy,30px));transition:opacity .7s cubic-bezier(.25,.1,.25,1) var(--fd,0s),transform .7s cubic-bezier(.25,.1,.25,1) var(--fd,0s)}
+.fade.in{opacity:1;transform:none}
+.cbtn{display:inline-block;border-radius:999px;color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;font-size:clamp(12px,1.1vw,16px);padding:14px clamp(32px,3.4vw,48px);background:linear-gradient(123deg,#04192b 5%,#11567F 35%,#29B5E8 70%,#8fe0fb 100%);box-shadow:0 4px 4px rgba(41,181,232,.3),4px 4px 12px #1a7fb5 inset;outline:2px solid #fff;outline-offset:-3px;white-space:nowrap}
+.cbtn:hover{filter:brightness(1.12)}.cbtn:focus-visible{outline-color:#BBCCD7;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}.tag .w,.cred-strip .co span,.cred-strip .badge{opacity:1!important;transform:none!important}.cred-strip .co span::after{transform:none!important}}
+</style>
+</head>
+<body>
+<style>
+#pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0C0C0C;transition:opacity .3s ease,visibility .3s}
+#pre.gone{opacity:0;visibility:hidden}
+#pre .pl{display:grid;justify-items:center;gap:16px;font:500 12px Kanit,sans-serif;color:#8a96a0;letter-spacing:.24em}
+#pre polygon{stroke-dasharray:140;stroke-dashoffset:140;animation:drawh 1s cubic-bezier(.65,0,.35,1) forwards}
+#pre text{font:800 22px Kanit,sans-serif;fill:#a8e6ff;opacity:0;animation:fadein .5s .5s forwards}
+@keyframes drawh{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#pre polygon{stroke-dashoffset:0}#pre text{opacity:1}}
+</style>
+<div id="pre" aria-hidden="true"><div class="pl"><svg width="84" height="84" viewBox="0 0 84 84"><polygon points="42,4 78,23 78,61 42,80 6,61 6,23" fill="none" stroke="#29B5E8" stroke-width="2.5" pathLength="140"/><text x="42" y="50" text-anchor="middle">BA</text></svg>LOADING PIPELINE</div></div>
+<script>setTimeout(()=>document.getElementById("pre").classList.add("gone"),350)</script>
+<button id="mode" type="button" aria-pressed="true" aria-label="Dark mode"><span class="sw" aria-hidden="true"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#04192b"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#04192b"/><g stroke="#04192b" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span><span class="lb">Dark</span></button>
+<style>
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#11567F,#29B5E8,#a8e6ff);z-index:60}
+.snav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,40px);background:rgba(12,12,12,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1e2a33;transform:translateY(-110%);transition:transform .35s ease}
+.snav.on{transform:none}
+.snav .nm{font-weight:700;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.snav .nm span{color:#29B5E8}
+.snav .lk{display:flex;gap:4px 22px;flex-wrap:wrap}
+.snav .lk a{text-decoration:none;font-size:15px;color:var(--mute);padding:8px 0;transition:color .2s}
+.snav .lk a:hover,.snav .lk a.act{color:#fff}
+.snav .lk a.act{box-shadow:inset 0 -2px #29B5E8}
+.snav .cbtn{padding:9px 20px;font-size:12px}
+.snav .sr{display:flex;align-items:center;gap:10px}
+.mb{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #3a4a56;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.mb span{display:block;width:18px;height:2px;background:#D7E2EA;transition:transform .25s}
+.mb[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}.mb[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mpanel{position:absolute;top:100%;left:0;right:0;background:rgba(12,12,12,.96);border-bottom:1px solid #1e2a33;display:grid;padding:8px clamp(16px,4vw,40px) 16px;transform-origin:top;transform:scaleY(0);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+.mpanel.open{transform:none;opacity:1;pointer-events:auto}
+.mpanel a{text-decoration:none;padding:14px 0;border-bottom:1px solid #1a242c;font-size:18px}
+@media(max-width:820px){.snav .lk{display:none}.mb{display:flex}}
+@media(min-width:821px){.mpanel{display:none}}
+@media(max-width:360px){.snav .cbtn{display:none}}
+</style>
+<div class="prog" id="prog"></div>
+<div class="snav" id="snav"><a class="nm" href="#top">Bushra Ansari<span>.</span></a><div class="lk"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#services">What I bring</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div><div class="sr"><a class="cbtn" href="#contact">Get my CV</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Open menu"><span></span><span></span></button></div><div class="mpanel" id="mpanel"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#services">What I bring</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a href="#contact">Get my CV</a></div></div>
+
+<style>
+.hero{height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;position:relative;overflow-x:clip}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:clamp(22px,3vw,32px) clamp(20px,4vw,40px) 0;position:relative;z-index:20}
+.nav a{text-decoration:none;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(14px,1.6vw,22px);transition:opacity .2s;padding:6px 0}
+.nav a:hover{opacity:.7}
+.namebox{overflow:hidden;text-align:center;padding:0 clamp(12px,2vw,24px);margin-top:clamp(8px,2vw,16px)}
+.hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;white-space:nowrap;display:inline-block;font-size:12vw}
+.bar{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 clamp(20px,4vw,40px) clamp(28px,3.4vw,40px);position:relative;z-index:20}
+.tag{font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.3;font-size:clamp(.85rem,1.5vw,1.55rem);max-width:clamp(190px,24vw,340px)}
+.tag .w{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.25,.1,.25,1);background:linear-gradient(100deg,#D7E2EA 0%,#D7E2EA 40%,#a8e6ff 48%,#29B5E8 52%,#D7E2EA 60%,#D7E2EA 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s ease-in-out 2.2s infinite}
+.tag.on .w{opacity:1;transform:none}
+@keyframes shine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+.obj{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:10;width:min(clamp(240px,38vw,880px),56vh);width:min(clamp(240px,38vw,880px),56svh)}
+.obj .mag{will-change:transform;transition:transform .6s ease-in-out}
+.obj svg{display:block;width:100%;height:auto}
+@media(max-width:639px) and (orientation:portrait){.obj{top:50%;bottom:auto;transform:translate(-50%,-44%);width:min(78vw,46svh)}}
+@media(max-width:400px){.nav a{font-size:12px;letter-spacing:.03em}.bar{flex-direction:column;align-items:flex-start;gap:14px}.tag{max-width:none}}
+@media(orientation:landscape) and (max-height:520px){.hero{min-height:100svh}.obj{width:min(48vh,40vw);width:min(48svh,40vw)}.namebox{margin-top:4px}}
+</style>
+<header class="hero" id="top">
+  <nav class="nav fade" style="--fy:-20px"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="namebox fade" style="--fd:.15s;--fy:40px"><h1 class="hh" id="name">Bushra Ansari</h1><p class="hrole">Snowflake Data Engineer<span> · SnowPro Advanced certified</span></p></div>
+  <div class="obj"><div class="fade" style="--fd:.6s"><div class="mag" id="mag">
+    <svg viewBox="0 0 520 600" role="img" aria-label="A glowing blue 3D data warehouse made of three stacked cylinders with a snowflake on the front">
+      <defs>
+        <linearGradient id="cy" x1="0" x2="1"><stop offset="0" stop-color="#061a2e"/><stop offset=".35" stop-color="#11567F"/><stop offset=".62" stop-color="#29B5E8"/><stop offset="1" stop-color="#04192b"/></linearGradient>
+        <linearGradient id="gtop" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d6f3ff"/><stop offset="1" stop-color="#5cc8ef"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#29B5E8" stop-opacity=".55"/><stop offset=".6" stop-color="#11567F" stop-opacity=".18"/><stop offset="1" stop-color="#0C0C0C" stop-opacity="0"/></radialGradient>
+        <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#1b8fc4" stop-opacity="0"/><stop offset=".8" stop-color="#7fdcf5"/><stop offset="1" stop-color="#1b8fc4" stop-opacity="0"/></linearGradient>
+        <linearGradient id="cube" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#bfefff"/><stop offset="1" stop-color="#1b8fc4"/></linearGradient>
+        <g id="disk">
+          <path d="M110 0 v92 a150 44 0 0 0 300 0 v-92" fill="url(#cy)"/>
+          <path d="M110 92 a150 44 0 0 0 300 0" fill="none" stroke="url(#rim)" stroke-width="3"/>
+          <ellipse cx="260" cy="0" rx="150" ry="44" fill="url(#gtop)"/>
+          <ellipse cx="260" cy="0" rx="150" ry="44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+          <rect x="132" y="38" width="16" height="44" rx="4" fill="#fff" opacity=".12"/>
+        </g>
+      </defs>
+      <ellipse cx="260" cy="330" rx="260" ry="270" fill="url(#glow)"/>
+      <ellipse cx="260" cy="560" rx="190" ry="34" fill="#000" opacity=".55"/>
+      <use href="#disk" xlink:href="#disk" y="410"/>
+      <use href="#disk" xlink:href="#disk" y="290"/>
+      <use href="#disk" xlink:href="#disk" y="170"/>
+      <g transform="translate(260 352)" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".92">
+        <path d="M0 -44 V44 M-38 -22 L38 22 M-38 22 L38 -22"/>
+        <path d="M0 -44 l-10 -10 M0 -44 l10 -10 M0 44 l-10 10 M0 44 l10 10 M-38 -22 l-14 -2 M-38 -22 l-4 -13 M38 22 l14 2 M38 22 l4 13 M-38 22 l-14 2 M-38 22 l-4 13 M38 -22 l14 -2 M38 -22 l4 -13" stroke-width="5"/>
+      </g>
+      <g class="float1"><path d="M70 150 l34 -18 34 18 -34 18z" fill="#e6f8ff"/><path d="M70 150 v38 l34 18 v-38z" fill="#1b8fc4"/><path d="M138 150 v38 l-34 18 v-38z" fill="url(#cube)"/></g>
+      <g class="float2"><circle cx="440" cy="120" r="26" fill="url(#gtop)"/><circle cx="432" cy="110" r="8" fill="#fff" opacity=".6"/></g>
+      <g class="float1"><path d="M420 470 l20 -11 20 11 -20 11z" fill="#d6f3ff"/><path d="M420 470 v22 l20 11 v-22z" fill="#11567F"/><path d="M460 470 v22 l-20 11 v-22z" fill="#29B5E8"/></g>
+    </svg>
+  </div></div></div>
+  <div class="bar">
+    <p class="tag" id="tag">A Snowflake data engineer who moves data to the cloud and makes it worth trusting</p>
+    <div class="fade hbtns" style="--fd:.5s;--fy:20px"><a class="cbtn ghostb" href="#contact">Get my CV</a><a class="cbtn" href="#contact">Contact me</a></div>
+  </div>
+</header>
+<style>
+.float1{animation:fl 5s ease-in-out infinite}.float2{animation:fl 6s ease-in-out -2s infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+</style>
+
+<style>
+.cred-strip{border-top:1px solid #1e2a33;border-bottom:1px solid #1e2a33;padding:22px clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px}
+.cred-strip .lbl{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(14px,1.2vw,16px);color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.cred-strip .lbl::before{content:"";width:10px;height:10px;border-radius:50%;background:#29B5E8;box-shadow:0 0 0 0 rgba(41,181,232,.6);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(41,181,232,.6)}80%,100%{box-shadow:0 0 0 12px rgba(41,181,232,0)}}
+.cred-strip .co{display:flex;flex-wrap:wrap;gap:8px 32px;font-weight:800;font-size:clamp(18px,1.9vw,26px);color:#fff;letter-spacing:-.01em}
+.cred-strip .co span{white-space:nowrap;position:relative;padding-bottom:4px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.25,.1,.25,1);transition-delay:calc(var(--k)*.15s)}
+.cred-strip .co span::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,#a8e6ff,#29B5E8,#11567F);transform:scaleX(0);transform-origin:left;transition:transform .7s ease;transition-delay:calc(var(--k)*.15s + .4s)}
+.cred-strip.on .co span{opacity:1;transform:none}
+.cred-strip.on .co span::after{transform:scaleX(1)}
+.cred-strip .badge{opacity:0;transform:scale(.9);transition:opacity .5s ease .7s,transform .5s ease .7s}
+.cred-strip.on .badge{opacity:1;transform:none;animation:glow 3s ease-in-out 1.4s infinite}
+@keyframes glow{50%{box-shadow:0 0 18px rgba(41,181,232,.45);border-color:#a8e6ff}}
+.cred-strip .badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #29B5E8;border-radius:99px;padding:6px 14px;font-size:14px;color:#a8e6ff;white-space:nowrap}
+.badge svg{width:16px;height:16px}
+</style>
+<div class="cred-strip" id="cstrip">
+  <span class="lbl">Experience at</span>
+  <div class="co"><span style="--k:0">Tiger Analytics</span><span style="--k:1">Accenture</span><span style="--k:2">Tata Consultancy Services</span></div>
+  <div class="badges"><span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M2 4.5l12 7M2 11.5l12-7" stroke="#29B5E8" stroke-width="1.8" stroke-linecap="round"/></svg>SnowPro Advanced: Data Engineer</span><span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M2 4.5l12 7M2 11.5l12-7" stroke="#29B5E8" stroke-width="1.8" stroke-linecap="round"/></svg>SnowPro Core</span></div>
+</div>
+
+<style>
+.mq{padding:clamp(96px,12vw,160px) 0 40px;display:grid;gap:12px;overflow:hidden}
+.row{display:flex;gap:12px;width:max-content;will-change:transform}
+.tile{flex:none;width:clamp(190px,23vw,310px);height:calc(clamp(190px,23vw,310px)*.643);border-radius:14px;overflow:hidden;position:relative}
+.tile svg{width:100%;height:100%;display:block}
+</style>
+<section class="mq" aria-label="Things I work with">
+  <div class="row" id="r1"></div>
+  <div class="row" id="r2"></div>
+</section>
+
+<style>
+.flow{padding:clamp(64px,8vw,112px) clamp(20px,4vw,40px) clamp(40px,5vw,72px)}
+.flow .big{margin-bottom:16px}
+.flow .sub{text-align:center;max-width:560px;margin:0 auto clamp(32px,4vw,56px);font-weight:300;color:#b9c4cd;font-size:clamp(1rem,1.6vw,1.2rem)}
+.fig{position:relative;height:clamp(420px,42vw,500px);max-width:1240px;margin:0 auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-family:Kanit,sans-serif}
+.legend{display:flex;justify-content:space-between;max-width:1240px;margin:14px auto 0;font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--mute)}
+@media(max-width:759px){.fig{height:560px}.legend{display:none}}
+</style>
+<section class="flow" id="flow">
+  <h2 class="big hh fade">My data flow</h2>
+  <p class="sub fade" style="--fd:.1s">The systems I bring data from, the warehouse I build it in, and the people and tools it ends up serving.</p>
+  <div class="fig fade" style="--fd:.2s" role="img" aria-label="Oracle, SAP HANA, Amazon Athena, Amazon S3, Azure Data Factory and Fivetran flow into Snowflake, modelled with dbt, which serves regulatory reporting, pharma analytics, Cortex PDF extraction and Power BI and Tableau dashboards."><svg id="pipesvg"></svg></div>
+  <div class="legend"><span>Sources</span><span>Warehouse</span><span>Outputs</span></div>
+</section>
+
+<style>
+.imp{padding:clamp(40px,5vw,72px) clamp(20px,4vw,40px) clamp(72px,8vw,112px)}
+.imp .big{margin-bottom:clamp(36px,5vw,64px);font-size:clamp(1.9rem,4.8vw,68px)}
+.kpis{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{border:1px solid #1e2a33;border-radius:28px;padding:clamp(20px,2.4vw,30px);background:linear-gradient(160deg,#0f1b25,#0C0C0C 70%)}
+.kpi b{display:block;font-weight:800;line-height:1;font-size:clamp(2.1rem,3.4vw,3rem);margin-bottom:12px}
+.kpi h3{font-weight:500;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.25;margin-bottom:6px}
+.kpi p{font-weight:300;color:#9fb0bd;font-size:15px;line-height:1.5}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="imp" id="impact">
+  <h2 class="big hh fade">Impact at a glance</h2>
+  <div class="kpis">
+    <div class="kpi fade"><b class="hh" data-n="4">4</b><h3>Snowflake platforms</h3><p>Migrated, built or run end to end for pharma, banking, healthcare and compliance teams.</p></div>
+    <div class="kpi fade" style="--fd:.1s"><b class="hh" data-n="5">5</b><h3>Source platforms moved</h3><p>Amazon Athena, Oracle, SAP HANA, Amazon S3 and core banking systems.</p></div>
+    <div class="kpi fade" style="--fd:.2s"><b class="hh" data-n="2">2</b><h3>Team-wide frameworks</h3><p>Automatic data quality rules and dbt code review, now standard on every release.</p></div>
+    <div class="kpi fade" style="--fd:.3s"><b class="hh" data-n="7" data-s="+">7+</b><h3>Years in data engineering</h3><p>From trainee at TCS to leading migrations at Tiger Analytics.</p></div>
+  </div>
+</section>
+
+<style>
+.about{min-height:100svh;position:relative;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px clamp(20px,4vw,40px);gap:clamp(64px,8vw,96px);text-align:center}
+.about .stack{display:flex;flex-direction:column;align-items:center;gap:clamp(40px,5vw,64px)}
+.anim{max-width:600px;font-weight:500;line-height:1.7;font-size:clamp(1rem,2vw,1.35rem)}
+.anim [aria-hidden] span{opacity:.5;transition:opacity .15s linear}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.deco{position:absolute;z-index:0;pointer-events:none}
+.deco svg{width:100%;height:auto;display:block}
+.d1{top:4%;left:3%;width:clamp(96px,14vw,200px)}.d2{top:4%;right:3%;width:clamp(96px,14vw,200px)}
+.d3{bottom:8%;left:8%;width:clamp(84px,12vw,170px)}.d4{bottom:8%;right:8%;width:clamp(100px,14vw,210px)}
+.about>*:not(.deco){position:relative;z-index:1}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font-weight:300;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(13px,1.2vw,16px);color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.d1,.d2{top:1%}.d3,.d4{bottom:2%}}
+</style>
+<section class="about" id="about">
+  <div class="deco d1 fade" style="--fd:.1s;--fx:-80px;--fy:0px"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="s1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d6f3ff"/><stop offset="1" stop-color="#11567F"/></linearGradient></defs><g transform="translate(100 100)"><circle r="78" fill="url(#s1)"/><ellipse cx="-24" cy="-30" rx="26" ry="16" fill="#fff" opacity=".45"/><g stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M0 -46V46M-40 -23L40 23M-40 23L40 -23"/></g></g></svg></div>
+  <div class="deco d2 fade" style="--fd:.15s;--fx:80px;--fy:0px"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 70 l70 -38 70 38 -70 38z" fill="#e6f8ff"/><path d="M30 70 v74 l70 38 v-74z" fill="#1b8fc4"/><path d="M170 70 v74 l-70 38 v-74z" fill="#7fdcf5"/><g fill="#fff" opacity=".35"><rect x="52" y="104" width="30" height="8" rx="4" transform="skewY(28)"/></g></svg></div>
+  <div class="deco d3 fade" style="--fd:.25s;--fx:-80px;--fy:0px"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="s3" x1="0" x2="1"><stop offset="0" stop-color="#061a2e"/><stop offset=".5" stop-color="#29B5E8"/><stop offset="1" stop-color="#04192b"/></linearGradient></defs><path d="M40 60 v90 a60 20 0 0 0 120 0 v-90" fill="url(#s3)"/><ellipse cx="100" cy="60" rx="60" ry="20" fill="#d6f3ff"/><path d="M40 105 a60 20 0 0 0 120 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></div>
+  <div class="deco d4 fade" style="--fd:.3s;--fx:80px;--fy:0px"><svg viewBox="0 0 220 200" aria-hidden="true"><defs><linearGradient id="s4" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#bfefff"/><stop offset="1" stop-color="#29B5E8"/></linearGradient></defs><g stroke="#D7E2EA" stroke-opacity=".5" stroke-width="4" fill="none"><path d="M50 60 L110 110 L180 70 M110 110 L90 175"/></g><circle cx="50" cy="60" r="28" fill="url(#s4)"/><circle cx="180" cy="70" r="22" fill="#11567F"/><circle cx="90" cy="175" r="18" fill="#1b8fc4"/><circle cx="110" cy="110" r="34" fill="url(#s4)"/><circle cx="100" cy="98" r="10" fill="#fff" opacity=".5"/></svg></div>
+  <div class="stack">
+    <h2 class="big hh fade" style="--fy:40px">About me</h2>
+    <p class="anim" id="anim">I started at TCS in 2019 and found my way to Snowflake one project at a time: a compliance data platform, a healthcare migration, an insurance app rewrite and a bank's data warehouse at Accenture. Today I work on pharma data at Tiger Analytics. I love the part many people skip: checking that the numbers match, writing the tests, and explaining how things work so nobody is stuck. Outside work, I build websites for fun with Wix and AI tools. Let's build something reliable together!</p>
+    <div class="facts fade" style="--fd:.2s"><span><b>7+ years</b> in data</span><span><b>4</b> industries</span><span><b>SnowPro</b> Core and Advanced Data Engineer</span></div>
+  </div>
+  <div class="fade" style="--fd:.2s"><a class="cbtn" href="#contact">Contact me</a></div>
+</section>
+
+<style>
+.svc{background:#fff;color:#0C0C0C;border-radius:clamp(40px,5vw,60px) clamp(40px,5vw,60px) 0 0;padding:clamp(80px,9vw,128px) clamp(20px,4vw,40px) clamp(120px,12vw,176px)}
+.svc .big{color:#0C0C0C;margin-bottom:clamp(64px,8vw,112px)}
+.list{max-width:1024px;margin:0 auto}
+.it{display:flex;align-items:center;gap:clamp(20px,4vw,56px);padding:clamp(32px,4vw,48px) 0;border-top:1px solid rgba(12,12,12,.15)}
+.it:last-child{border-bottom:1px solid rgba(12,12,12,.15)}
+.it .n{color:#11567F;font-weight:900;line-height:1;font-size:clamp(2.2rem,5vw,72px);flex:none;width:1.3em}
+.it h3{font-weight:500;text-transform:uppercase;font-size:clamp(1rem,2.2vw,2.1rem);line-height:1.15;margin-bottom:8px}
+.it p{font-weight:300;line-height:1.65;max-width:42rem;font-size:clamp(.9rem,1.6vw,1.25rem);opacity:.65}
+.proc{max-width:1240px;margin:clamp(80px,9vw,128px) auto 0}
+.proc-h{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(1.6rem,3.4vw,46px);text-align:center}
+.proc-sub{text-align:center;font-weight:300;opacity:.65;margin:14px auto clamp(36px,5vw,56px);font-size:clamp(1rem,1.5vw,1.2rem)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.steps li:nth-child(3n)::after{display:none}
+.steps li{background:#0C0C0C;color:#D7E2EA;border-radius:28px;padding:22px 20px 24px;position:relative}
+.steps li .k{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#a8e6ff,#29B5E8 50%,#11567F);color:#04192b;font-weight:800;margin-bottom:14px}
+.steps li h4{font-weight:600;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.2;margin-bottom:8px;color:#fff}
+.steps li p{font-weight:300;font-size:15px;line-height:1.5;color:#b9c4cd}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:42px;right:-12px;width:12px;height:2px;background:#29B5E8}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="svc" id="services">
+  <h2 class="big fade">What I bring</h2>
+  <div class="list" id="svcs"></div>
+  <div class="proc">
+    <h3 class="proc-h fade">How I run a migration</h3>
+    <p class="proc-sub fade" style="--fd:.1s">The same six steps behind my pharma, healthcare and compliance work.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<style>
+.prj{background:var(--bg);border-radius:clamp(40px,5vw,60px) clamp(40px,5vw,60px) 0 0;margin-top:calc(-1 * clamp(40px,5vw,56px));position:relative;z-index:10;padding:clamp(72px,8vw,112px) clamp(16px,3vw,40px) 40px}
+.prj .big{margin-bottom:clamp(40px,5vw,72px)}
+.slot{height:auto;min-height:85vh;--t0:84px;--step:28px}
+.card{position:-webkit-sticky;position:sticky;top:calc(var(--t0) + var(--i) * var(--step));transform-origin:top center;border:2px solid var(--ink);border-radius:clamp(32px,5vw,60px);background:var(--bg);padding:clamp(16px,2.6vw,32px);max-width:1240px;margin:0 auto;will-change:transform}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,3vw,40px);margin-bottom:clamp(14px,2vw,24px);padding:0 clamp(4px,1vw,12px)}
+.ctop .n{font-weight:900;line-height:.9;font-size:clamp(2rem,4.5vw,64px)}
+.ctop .cat{font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(12px,1.1vw,15px);color:var(--mute)}
+.ctop h3{font-weight:500;text-transform:uppercase;line-height:1.1;font-size:clamp(1.05rem,2.3vw,2rem)}
+.ctop .ttl{flex:1 1 280px}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:10px 22px;text-transform:uppercase;letter-spacing:.12em;font-weight:500;font-size:clamp(12px,1vw,14px);white-space:nowrap}
+.cgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(10px,1.4vw,16px)}
+.ccol{display:grid;gap:clamp(10px,1.4vw,16px)}
+.pane{border-radius:clamp(26px,4vw,48px);padding:clamp(18px,2.4vw,32px);position:relative;overflow:hidden}
+.route{background:linear-gradient(123deg,#04192b 7%,#29B5E8 45%,#11567F 80%,#1b8fc4 120%);color:#fff;min-height:clamp(120px,14vw,200px);display:flex;flex-direction:column;justify-content:flex-end}
+.pdg{margin:0 0 14px}.pdg svg{width:100%;height:auto;display:block;font-family:Kanit,sans-serif}
+.dsh{animation:dsh 1.2s linear infinite}@keyframes dsh{to{stroke-dashoffset:-22}}
+.route small{font-weight:300;text-transform:uppercase;letter-spacing:.1em;font-size:13px;opacity:.85}
+.route b{font-weight:700;font-size:clamp(1.2rem,2.4vw,2.1rem);line-height:1.15;text-transform:uppercase}
+.route b{display:block;white-space:nowrap}
+.route b .rto{margin-left:.3em}
+.res{background:#D7E2EA;color:#0C0C0C}
+.res small,.did small{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:13px;margin-bottom:8px;opacity:.7}
+.res p{font-size:clamp(.95rem,1.4vw,1.15rem);line-height:1.5}
+.did{background:#161616;border:1px solid #2a2a2a}
+.did p{font-weight:300;color:#c6d1da;font-size:clamp(.92rem,1.25vw,1.05rem);margin-bottom:12px;max-width:60ch}
+.did ul{list-style:none;display:grid;gap:10px}
+.did .role{color:#D7E2EA;font-weight:300;margin-bottom:8px}
+.did .role b{font-weight:500;color:#a8e6ff}
+.did li{padding-left:22px;position:relative;font-size:clamp(.9rem,1.2vw,1rem);line-height:1.5}
+.did li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#29B5E8,#1b8fc4)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tools span{font-size:12px;border:1px solid #3a3a3a;border-radius:99px;padding:3px 10px;color:var(--mute);white-space:nowrap}
+.card.nostick{position:relative;top:auto}
+.more{display:none;margin-top:12px;min-height:44px;width:100%;border-radius:99px;border:2px solid #D7E2EA;background:transparent;color:#D7E2EA;font:500 13px Kanit,sans-serif;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.slot{min-height:75vh;--t0:72px;--step:12px}.slot:last-child{min-height:0}.ctop .pill{display:none}.route{min-height:0}.did .x{display:none}.card.open .did .x{display:block}.card.open .did ul.x{display:grid}.card.open .did .tools.x{display:flex}.more{display:block}}
+</style>
+<section class="prj" id="projects">
+  <h2 class="big hh fade">Projects</h2>
+  <div id="cards"></div>
+</section>
+
+<style>
+.xp{padding:clamp(80px,9vw,128px) clamp(20px,4vw,40px)}
+.xp .big{margin-bottom:clamp(40px,6vw,80px)}
+.tl{max-width:900px;margin:0 auto;position:relative;padding-left:44px;display:grid;gap:clamp(24px,4vw,40px)}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:#1e2a33;border-radius:2px}
+.tlf{position:absolute;left:11px;top:6px;width:2px;height:0;background:linear-gradient(180deg,#a8e6ff,#29B5E8,#11567F);border-radius:2px;box-shadow:0 0 12px rgba(41,181,232,.7)}
+.tlf::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#a8e6ff;box-shadow:0 0 14px 4px rgba(41,181,232,.8)}
+.job{position:relative;border:1px solid #1e2a33;border-radius:24px;padding:22px 24px;background:linear-gradient(160deg,#0f1b25,#0C0C0C 75%);transition:border-color .5s}
+.job::before{content:"";position:absolute;left:-40px;top:26px;width:16px;height:16px;border-radius:50%;background:#0C0C0C;border:2px solid #3a4a56;transition:background .4s,border-color .4s,box-shadow .4s}
+.job.lit{border-color:#29405a}
+.job.lit::before{background:#29B5E8;border-color:#a8e6ff;box-shadow:0 0 0 6px rgba(41,181,232,.15),0 0 16px rgba(41,181,232,.7)}
+.job.now{border-color:#29B5E8}
+.job.now.lit::before{animation:ping 2s ease-out infinite}
+.job .when{font-weight:300;font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.job h3{font-weight:700;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.15;margin:8px 0 2px}
+.job .t{color:#7fd3f5;font-weight:500;margin-bottom:10px}
+.job p{font-weight:300;color:#b9c4cd}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.cg{max-width:1100px;margin:clamp(56px,7vw,96px) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,40px)}
+.cg h3{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.cg h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#29B5E8,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s ease .3s}
+.cg h3.in::after{transform:none}
+.cr{position:relative;display:flex;gap:16px;align-items:center;border-radius:22px;padding:18px 20px;background:#121212;margin-bottom:12px;isolation:isolate;overflow:hidden}
+.cr::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),#1e2a33 0deg,#29B5E8 60deg,#a8e6ff 90deg,#1e2a33 150deg,#1e2a33 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:bspin 6s linear infinite;z-index:-1;pointer-events:none}
+.edu::before{animation-duration:9s;animation-direction:reverse}
+@keyframes bspin{to{--a:360deg}}
+.cr::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(168,230,255,.16) 50%,transparent 60%);transform:translateX(-110%);pointer-events:none}
+.cert.in::after{animation:sheen 5s ease .5s infinite}
+.edu.in::after{animation:sheen 1.4s ease .4s}
+@keyframes sheen{0%{transform:translateX(-110%)}30%,100%{transform:translateX(110%)}}
+.ci{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#a8e6ff,#29B5E8 50%,#11567F);box-shadow:0 6px 18px rgba(41,181,232,.3)}
+.ci svg{width:26px;height:26px}
+.cert .ci svg{animation:spin2 12s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.edu .ci svg{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.cr .tx{flex:1}
+.cr b{display:block;font-weight:600;font-size:clamp(16px,1.6vw,18px);line-height:1.3}
+.cr .sub{color:var(--mute);font-weight:300;font-size:15px}
+.yr{display:block;height:4px;border-radius:2px;background:#1e2a33;margin-top:10px;overflow:hidden}
+.yr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#11567F,#29B5E8,#a8e6ff);transition:width 1.4s ease .4s}
+.cr.in .yr i{width:100%}
+.tk-h{max-width:1100px;margin:clamp(56px,6vw,88px) auto 20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.3rem,2vw,1.7rem)}
+.tk{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tg{border:1px solid #1e2a33;border-radius:24px;padding:20px 22px;background:#0f151b}
+.tg h4{font-weight:600;font-size:17px;margin-bottom:12px;color:#a8e6ff}
+.tg div{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{border:1px solid #2a3a46;border-radius:99px;padding:4px 12px;font-weight:300;font-size:14px;white-space:nowrap}
+@media(max-width:900px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}.tl{padding-left:36px}.tl::before,.tlf{left:7px}.job::before{left:-36px}.job{padding:18px}}
+</style>
+<section class="xp" id="experience">
+  <h2 class="big hh fade">Experience</h2>
+  <div class="tl" id="tl"><span class="tlf" id="tlf" aria-hidden="true"></span>
+    <div class="job now fade" style="--fx:40px;--fy:0px"><span class="when">Jul 2026 – present</span><h3>Tiger Analytics</h3><p class="t">Data Engineer</p><p>Pharma data migration, plus the data quality and code review tools my team now uses on every release.</p></div>
+    <div class="job fade" style="--fx:40px;--fy:0px"><span class="when">Jan 2024 – Jul 2026</span><h3>Accenture</h3><p class="t">Senior Snowflake Data Engineer</p><p>A year on an insurance app migration, then a Snowflake warehouse for a global bank, where security and reliability shaped every decision.</p></div>
+    <div class="job fade" style="--fx:40px;--fy:0px"><span class="when">Sep 2019 – Dec 2023</span><h3>Tata Consultancy Services</h3><p class="t">Snowflake Data Engineer</p><p>Where I learned the job: first a compliance data platform on Snowflake, then a healthcare migration from SAP HANA, Oracle and S3.</p></div>
+  </div>
+  <div class="cg">
+    <div><h3 class="fade">Certifications</h3>
+      <div class="cr cert fade" style="--fx:-40px;--fy:0px"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#04192b" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></g></svg></span><div class="tx"><b>SnowPro Advanced: Data Engineer</b><span class="sub">Snowflake certification</span></div></div>
+      <div class="cr cert fade" style="--fx:-40px;--fy:0px;--fd:.12s"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#04192b" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></g></svg></span><div class="tx"><b>SnowPro Core</b><span class="sub">Snowflake certification</span></div></div>
+    </div>
+    <div><h3 class="fade">Education</h3>
+      <div class="cr edu fade" style="--fx:40px;--fy:0px"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5z" fill="#04192b"/><path d="M6 11.5v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4l-6 3z" fill="#04192b" opacity=".75"/><path d="M21 9v5" stroke="#04192b" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="tx"><b>Master's in Information Technology</b><span class="sub">University of Mumbai · 2020 – 2022</span><span class="yr"><i></i></span></div></div>
+      <div class="cr edu fade" style="--fx:40px;--fy:0px;--fd:.12s"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5z" fill="#04192b"/><path d="M6 11.5v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4l-6 3z" fill="#04192b" opacity=".75"/><path d="M21 9v5" stroke="#04192b" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="tx"><b>B.Sc. Information Technology</b><span class="sub">University of Mumbai · 2015 – 2018</span><span class="yr"><i></i></span></div></div>
+    </div>
+  </div>
+  <h3 class="tk-h fade">Toolkit</h3>
+  <div class="tk" id="skills"></div>
+</section>
+
+<style>
+.wr{padding:clamp(40px,5vw,72px) clamp(20px,4vw,40px) clamp(96px,10vw,140px)}
+.wr .wrg{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);text-align:center}
+.wr h2{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.02em;font-size:clamp(1.8rem,3.4vw,46px);margin-bottom:18px}
+.wr .lead{font-weight:300;color:#c6d1da;font-size:clamp(1rem,1.5vw,1.2rem);margin-bottom:22px}
+.wr .ghost{display:inline-block;border:2px solid #D7E2EA;border-radius:99px;padding:12px 26px;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-weight:500;font-size:14px;white-space:nowrap}
+.wr .ghost:hover{background:rgba(215,226,234,.1)}
+.topics{display:grid;gap:10px}
+.topic{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid #1e2a33;padding:14px 0}
+.topic span{flex:none;font-weight:300;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#29B5E8;width:7.5em}
+.topic b{font-weight:400;font-size:clamp(1rem,1.4vw,1.15rem)}
+@media(max-width:820px){.wr .wrg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.topic{flex-direction:column;gap:2px}}
+</style>
+<section class="wr" id="writing">
+  <div class="wrg">
+    <div>
+      <h2 class="hh fade">I write about this</h2>
+      <p class="lead fade" style="--fd:.1s">On LinkedIn I share what I learn on real projects: production gotchas, cost traps, and how Snowflake keeps changing.</p>
+      <div class="topics fade" style="--fd:.15s"><a class="topic" href="https://www.linkedin.com/in/b-ansari/recent-activity/all/"><span>Migration</span><b>A migration isn't finished when the data lands. It's finished when people trust the numbers.</b></a><a class="topic" href="https://www.linkedin.com/in/b-ansari/recent-activity/all/"><span>Data quality</span><b>Making tests the easy path: auto-generated dbt and Snowflake validation rules</b></a><a class="topic" href="https://www.linkedin.com/in/b-ansari/recent-activity/all/"><span>AI and data</span><b>Agentic AI is only as good as the data underneath it</b></a></div>
+      <a class="ghost fade" style="--fd:.2s" href="https://in.linkedin.com/in/b-ansari">Follow on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{background:#fff;color:#0C0C0C;border-radius:clamp(40px,5vw,60px) clamp(40px,5vw,60px) 0 0;padding:clamp(80px,9vw,128px) clamp(20px,4vw,40px) 40px;text-align:center}
+.ct .big{color:#0C0C0C}
+.ct .lead{max-width:560px;margin:24px auto 40px;font-weight:300;font-size:clamp(1rem,1.8vw,1.3rem);opacity:.75}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1100px;margin:0 auto 36px;text-align:left}
+.way{border:1.5px solid #0C0C0C;border-radius:28px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.way b{display:block;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:13px;opacity:.6}
+.way span,.way a{font-weight:500;font-size:clamp(15px,1.5vw,18px);overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #0C0C0C;background:#0C0C0C;color:#fff;font:500 13px Kanit,sans-serif;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.copy:focus-visible{outline:3px solid #11567F;outline-offset:2px}
+.foot{margin-top:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;opacity:.6}
+@media(max-width:640px){.ways{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ct" id="contact">
+  <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 22 3l-6 18-4.5-7.5z" fill="#29B5E8"/><path d="M11.5 13.5 22 3" stroke="#fff" stroke-width="1.2"/></svg>
+  <h2 class="big hi" id="hi">Get in touch</h2>
+  <p class="lead fade" style="--fd:.1s">Hiring for a Snowflake or data engineering role, planning a migration, or want to compare notes on dbt? I'd be glad to hear from you. I'm open to relocating (visa sponsorship required) and usually reply within 24 hours.</p>
+  <div class="ways">
+    <div class="way fade" style="--fx:-40px;--fy:0px;--fd:.2s"><span class="wi mail" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path class="flap" d="M3.5 7 12 13l8.5-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><i></i></span><div><b>Email</b><span id="mail">bushransari97@gmail.com</span></div><button class="copy" id="cp" type="button">Copy</button></div>
+    <div class="way fade" style="--fx:40px;--fy:0px;--fd:.35s"><span class="wi li" aria-hidden="true"><b>in</b></span><div><b>LinkedIn</b><a href="https://in.linkedin.com/in/b-ansari">in.linkedin.com/in/b-ansari</a></div></div>
+    <div class="way fade" style="--fx:-40px;--fy:0px;--fd:.45s"><span class="wi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Resume</b><span>Email me and I'll send my CV the same day</span></div></div>
+  </div>
+  <div class="foot"><span>© 2026 Bushra Ansari. All rights reserved.</span><span>Snowflake Data Engineer · Mumbai · Open to relocation</span><a href="#top">Back to top</a></div>
+</section>
+
+<script>
+{
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* services */
+const svcs=[
+ ["Snowflake migrations","Moving data off Athena, Oracle, SAP HANA and S3 into Snowflake, with schema conversion, reconciliation and a calm cutover."],
+ ["Pipelines and dbt","ELT, CDC and incremental pipelines with dbt, Fivetran, Azure Data Factory, Snowpipe, streams and tasks."],
+ ["Data quality and governance","Automatic quality rules, dbt tests, parity checks, role-based access and masking for sensitive data."],
+ ["Performance and cost","Query, clustering and warehouse tuning so reports run faster and the monthly bill stays sensible."],
+ ["AI in the pipeline","Snowflake Cortex LLM functions that pull structured data from documents and speed up debugging."]
+];
+document.getElementById("svcs").innerHTML=svcs.map((s,i)=>`<div class="it fade" style="--fd:${i*.1}s"><div class="n">0${i+1}</div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></div>`).join("");
+
+/* projects */
+const projects=[
+ {cat:"Pharma · Tiger Analytics · 2026",t:"Moving a pharma data platform to Snowflake",r:"Migration lead and hands-on engineer",from:"Amazon Athena",to:"Snowflake",
+  c:"A pharma client wanted its commercial and clinical data on Snowflake without losing a single number. I led the migration end to end.",
+  b:["Replaced the old pipeline, where Glue loaded files from S3 into Athena, by replicating the source data into Snowflake with Fivetran","Built the models in dbt Cloud, with the code kept in Bitbucket","Set up governance for sensitive healthcare data","Python parity checks (row counts, aggregates, checksums) before every release","A data quality rule framework and a dbt code review framework the team uses on every release","Snowflake Cortex to extract structured data from PDFs that used to be copied by hand"],
+  o:"A fully validated platform, released through Bitbucket, peer review and CI/CD.",s:["Snowflake","dbt Cloud","Bitbucket","Fivetran","Cortex","Python"]},
+ {cat:"Banking · Accenture · 2025 – 2026",t:"Looking after a bank's Snowflake warehouse",r:"Senior Snowflake engineer and production escalation point",from:"Core banking",to:"Snowflake",
+  c:"A global bank relied on Snowflake for analytics and regulatory reporting, with sensitive customer data at every step.",
+  b:["ETL/ELT and CDC pipelines in Azure Data Factory from core banking systems","Continuous loading with Snowpipe, streams and tasks","Scheduled and monitored the pipelines with the Tidal scheduler","Role-based access, masking and data quality checks","Query, clustering and warehouse tuning; escalation point for production issues"],
+  o:"Faster queries, lower compute costs and a warehouse reporting teams could depend on.",s:["Snowflake","Azure Data Factory","Snowpipe","Tidal","RBAC"]},
+ {cat:"Insurance · Accenture · 2024",t:"Keeping business rules intact during an app rewrite",r:"Database developer and business-logic analyst",from:"Oracle Forms",to:"Angular",
+  c:"An insurance client was replacing an old Oracle Forms app with Angular, and years of business rules lived only inside the forms.",
+  b:["Reverse-engineered the business logic from Forms triggers and program units","Wrote stored procedures and complex SQL behind the new APIs","Explained every rule in plain language for the Angular team","Checked the results with the API, QA and analyst teams"],
+  o:"The new app kept the existing rules, and the team no longer depended on legacy Forms knowledge.",s:["Oracle","PL/SQL","SQL"]},
+ {cat:"Healthcare · TCS",t:"Bringing healthcare data from three systems into one",r:"Snowflake data engineer on the migration team",from:"SAP HANA, Oracle, S3",to:"Snowflake",
+  c:"Healthcare data was spread across SAP HANA, Oracle and Amazon S3, which made reporting slow and inconsistent.",
+  b:["Loaded the data into Snowflake with Snowpipe","Converted schemas and built incremental ELT pipelines in dbt Core and dbt Cloud for large volumes","Protected sensitive healthcare data with role-based access and masking","Designed star schema models analysts could use easily","Reconciled the data against each source and supported cutover"],
+  o:"One validated Snowflake platform replaced several separate sources.",s:["Snowflake","Snowpipe","dbt Core","dbt Cloud","RBAC","Masking","Git","Star schema"]},
+ {cat:"Compliance · TCS · first project",t:"A compliance pipeline that runs on its own",r:"Snowflake data engineer, built the platform end to end",from:"Amazon S3",to:"Snowflake",
+  c:"An internal compliance team needed reports built from raw files in Amazon S3, without anyone moving data by hand.",
+  b:["Automated ingestion from S3 external stages with Snowpipe","Streams and tasks to process changes across warehouse layers","Stored procedures for the compliance business rules"],
+  o:"Raw files to report-ready data, fully automated and scheduled.",s:["Snowflake","Snowpipe","Streams & tasks"]}
+];
+const nd=(x,y,w,h,t,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="rgba(4,25,43,.6)" stroke="rgba(255,255,255,.55)"/><text x="${x+w/2}" y="${y+h/2+(s?-1:4)}" text-anchor="middle" font-size="11" font-weight="500" fill="#fff">${t}</text>${s?`<text x="${x+w/2}" y="${y+h/2+12}" text-anchor="middle" font-size="8.5" fill="#cfeefb">${s}</text>`:""}`;
+const ln=(id,d)=>`<path id="${id}" d="${d}" fill="none" stroke="#e6f8ff" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="5 6" class="dsh"/>`;
+const mv=(id,b)=>reduce?"":`<circle r="3.2" fill="#fff"><animateMotion dur="1.8s" begin="-${b}s" repeatCount="indefinite"><mpath href="#${id}" xlink:href="#${id}"/></animateMotion></circle>`;
+const pu=b=>reduce?"":`<animate attributeName="opacity" values=".25;1;1;.25" keyTimes="0;.3;.8;1" dur="3s" begin="-${b}s" repeatCount="indefinite"/>`;
+const sp=(cx,cy,d)=>reduce?"":`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="${d}s" repeatCount="indefinite"/>`;
+const tick=(cx,cy)=>`<g>${pu(0)}<circle cx="${cx}" cy="${cy}" r="9" fill="#fff"/><path d="M${cx-4} ${cy} l3 3 5 -6" stroke="#11567F" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`;
+const sv=(lab,b)=>`<svg viewBox="0 0 320 110" role="img" aria-label="${lab}">${b}</svg>`;
+const pdg=[
+ sv("The old pipeline loaded S3 files through Glue into Athena. The new one replicates the source data with Fivetran into Snowflake, modelled in dbt Cloud, with parity checks passing",
+  `<g opacity=".6">`+ln("q0a","M60 20 H84")+ln("q0b","M140 20 H164")+mv("q0a",0)+mv("q0b",.9)+
+  nd(4,8,56,24,"S3")+nd(84,8,56,24,"Glue")+nd(164,8,64,24,"Athena")+`</g><text x="236" y="24" font-size="9" fill="#cfeefb">old pipeline</text>`+
+  ln("q0c","M70 74 H96")+ln("q0d","M162 74 H186")+ln("q0e","M260 74 H284")+mv("q0c",.2)+mv("q0c",1.1)+mv("q0d",.5)+mv("q0d",1.4)+mv("q0e",.8)+
+  nd(4,56,66,36,"Source")+nd(96,56,66,36,"Fivetran","replicates")+nd(186,52,74,44,"Snowflake","parity checked")+
+  `<g>${pu(.8)}<polygon points="297,60 309,67 309,81 297,88 285,81 285,67" fill="#fff"/><text x="297" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#11567F">dbt</text></g>`+tick(258,52)),
+ sv("Core banking data loaded through Azure Data Factory, scheduled by Tidal, into a secured Snowflake warehouse",
+  ln("q1a","M82 54 H120")+ln("q1b","M182 54 H222")+mv("q1a",0)+mv("q1a",.9)+mv("q1b",.4)+mv("q1b",1.3)+
+  nd(4,34,78,40,"Core banking")+nd(120,34,62,40,"ADF","CDC")+`<line x1="151" y1="22" x2="151" y2="34" stroke="#e6f8ff" stroke-opacity=".75" stroke-width="1.4" stroke-dasharray="3 3" class="dsh"/><rect x="124" y="3" width="56" height="19" rx="9.5" fill="#fff"/><circle cx="135" cy="12.5" r="5.5" fill="none" stroke="#11567F" stroke-width="1.5"/><line x1="135" y1="12.5" x2="135" y2="9" stroke="#11567F" stroke-width="1.5" stroke-linecap="round">${sp(135,12.5,3)}</line><text x="158" y="16.5" text-anchor="middle" font-size="10" font-weight="600" fill="#11567F">Tidal</text>`+nd(222,30,94,48,"Snowflake","Snowpipe · tasks")+
+  `<g>${pu(.5)}<circle cx="308" cy="30" r="10" fill="#fff"/><rect x="303" y="29" width="10" height="8" rx="1.5" fill="#11567F"/><path d="M305 29 v-2.5 a3 3 0 0 1 6 0 v2.5" stroke="#11567F" stroke-width="1.6" fill="none"/></g>`),
+ sv("Business rules lifted out of an Oracle Forms screen into a new Angular app",
+  `<rect x="4" y="16" width="92" height="78" rx="8" fill="rgba(4,25,43,.6)" stroke="rgba(255,255,255,.4)"/><line x1="4" y1="30" x2="96" y2="30" stroke="rgba(255,255,255,.3)"/><rect x="14" y="40" width="56" height="7" rx="2" fill="rgba(255,255,255,.3)"/><rect x="14" y="53" width="72" height="7" rx="2" fill="rgba(255,255,255,.3)"/><rect x="14" y="66" width="44" height="7" rx="2" fill="rgba(255,255,255,.3)"/><text x="50" y="87" text-anchor="middle" font-size="9" fill="#cfeefb">Oracle Forms</text>`+
+  ln("q2a","M96 55 H206")+`<text x="151" y="45" text-anchor="middle" font-size="9" fill="#e6f8ff">business rules</text>`+
+  (reduce?"":[0,.6,1.2].map(b=>`<rect x="-5" y="-5" width="10" height="10" rx="2" fill="#fff"><animateMotion dur="1.8s" begin="-${b}s" repeatCount="indefinite"><mpath href="#q2a" xlink:href="#q2a"/></animateMotion></rect>`).join(""))+
+  `<rect x="206" y="16" width="110" height="78" rx="8" fill="rgba(4,25,43,.6)" stroke="#fff" stroke-opacity=".8"/><line x1="206" y1="30" x2="316" y2="30" stroke="rgba(255,255,255,.3)"/><circle cx="215" cy="23" r="2.5" fill="#ff8a80"/><circle cx="223" cy="23" r="2.5" fill="#ffd479"/><circle cx="231" cy="23" r="2.5" fill="#8ee6a8"/>`+
+  [[214,38,0],[262,38,.5],[214,58,1],[262,58,1.5]].map(([x,y,b])=>`<rect x="${x}" y="${y}" width="44" height="15" rx="4" fill="#fff" fill-opacity=".85">${pu(b)}</rect>`).join("")+`<text x="261" y="87" text-anchor="middle" font-size="9" fill="#cfeefb">Angular app</text>`),
+ sv("SAP HANA, Oracle and S3 data merging into Snowflake and modelled as a star schema",
+  ln("q3a","M70 19 C100 19 100 55 128 55")+ln("q3b","M70 55 H128")+ln("q3c","M70 91 C100 91 100 55 128 55")+ln("q3d","M208 55 H252")+mv("q3a",0)+mv("q3b",.6)+mv("q3c",1.2)+mv("q3d",.3)+
+  nd(4,6,66,26,"SAP HANA")+nd(4,42,66,26,"Oracle")+nd(4,78,66,26,"Amazon S3")+nd(128,34,80,42,"Snowflake","via Snowpipe")+
+  [[244,24],[284,24],[244,86],[284,86]].map(([x,y],i)=>`<line x1="264" y1="55" x2="${x}" y2="${y}" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><rect x="${x-9}" y="${y-6}" width="18" height="12" rx="3" fill="#e6f8ff">${pu(i*.5)}</rect>`).join("")+
+  `<rect x="252" y="46" width="24" height="18" rx="4" fill="#fff"/><text x="264" y="106" text-anchor="middle" font-size="8.5" fill="#cfeefb">star schema</text>`),
+ sv("Raw files in S3 loaded by Snowpipe, processed by streams and tasks, and turned into a compliance report",
+  ln("q4a","M64 54 H90")+ln("q4b","M152 54 H178")+ln("q4c","M234 54 H256")+mv("q4a",0)+mv("q4b",.5)+mv("q4c",1)+
+  nd(4,36,60,36,"S3 files")+nd(90,36,62,36,"Snowpipe")+
+  `<circle cx="206" cy="54" r="27" fill="rgba(4,25,43,.6)"/><circle cx="206" cy="54" r="27" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 5">${sp(206,54,6)}</circle><text x="206" y="52" text-anchor="middle" font-size="10" font-weight="500" fill="#fff">Streams</text><text x="206" y="64" text-anchor="middle" font-size="10" font-weight="500" fill="#fff">&amp; tasks</text>`+
+  nd(256,36,60,36,"Report")+tick(308,34))
+];
+const N=projects.length;
+document.getElementById("cards").innerHTML=projects.map((p,i)=>`<div class="slot fade"><article class="card" style="--i:${i}" data-i="${i}">
+ <div class="ctop"><div class="n hh">0${i+1}</div><div class="ttl"><div class="cat">${esc(p.cat)}</div><h3>${esc(p.t)}</h3></div><span class="pill">${esc(p.cat.split(" · ")[0])}</span></div>
+ <div class="cgrid"><div class="ccol"><div class="pane route"><div class="pdg">${pdg[i]||""}</div><small>The route</small><b>${esc(p.from)}<span class="rto">→ ${esc(p.to)}</span></b></div><div class="pane res"><small>Result</small><p>${esc(p.o)}</p></div></div>
+ <div class="pane did"><small>What I did</small><p class="role">My role: <b>${esc(p.r)}</b></p><p class="x">${esc(p.c)}</p><ul class="x">${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tools x">${p.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div><button class="more" type="button" aria-expanded="false">Show what I did</button></div></div>
+</article></div>`).join("");
+
+const tk=[
+ ["Snowflake",["Snowpipe","Streams & tasks","Dynamic tables","External tables","Snowpark","Time Travel","Cloning","Cortex LLM","Cortex Analyst","Clustering","Warehouse sizing","Cost tuning"]],
+ ["Pipelines",["dbt Core & Cloud","ETL / ELT","CDC","Incremental loads","Fivetran","Azure Data Factory","Tidal scheduler","APIs"]],
+ ["Modelling",["Dimensional modelling","Star schema","Snowflake schema","SCD Type 1 & 2","Source-to-target mapping"]],
+ ["Quality and security",["Data quality frameworks","dbt tests","Reconciliation","RBAC","Data masking","PII handling","Data sharing","Lineage"]],
+ ["Code and delivery",["Advanced SQL","Python (pandas)","PL/SQL","Git","Bitbucket","CI/CD","Agile / Scrum","Jira","Confluence"]],
+ ["Cloud, data and BI",["AWS S3","Amazon Athena","Azure Blob","ADLS Gen2","Oracle","PostgreSQL","Power BI","Tableau"]]
+];
+document.getElementById("skills").innerHTML=tk.map((g,i)=>`<div class="tg fade" style="--fd:${(i%3)*.08}s"><h4>${esc(g[0])}</h4><div>${g[1].map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+const steps=[
+ ["Assess the sources","Map every source table, its volume, its quirks and who depends on it before anything moves."],
+ ["Convert and model","Translate schemas for Snowflake and design dimensional models people can actually use."],
+ ["Build the pipelines","Rebuild ingestion and transformation with dbt, Snowpipe, streams and tasks, loading incrementally."],
+ ["Prove it matches","Reconcile row counts, aggregates and checksums, and add automated quality tests to every model."],
+ ["Cut over and hand off","Release through Git, peer review and CI/CD, then document it so the team can run it without me."],
+ ["Optimize","Tune queries and automate loads with Snowflake Tasks so the platform runs itself."]
+];
+document.getElementById("steps").innerHTML=steps.map((x,i)=>`<li class="fade" style="--fd:${i*.08}s"><span class="k">${i+1}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></li>`).join("");
+
+/* marquee tiles */
+const pal=[["#04192b","#29B5E8"],["#0a1f33","#11567F"],["#06202a","#1b8fc4"],["#0f1a22","#3c6e8f"],["#071a2a","#11567F"]];
+const tiles=[["Athena → Snowflake","flow"],["Streams & tasks","nodes"],["dbt models","dag"],["Cortex on PDFs","doc"],["Snowpipe","flow"],["Star schema","star"],["Data quality rules","check"],["Query tuning","bars"],["RBAC & masking","lock"],["Time Travel","clock"],["CI/CD releases","dag"],
+ ["SAP HANA · Oracle · S3","flow"],["Reconciliation","check"],["Warehouse sizing","bars"],["Regulatory reporting","bars"],["Clinical data","doc"],["Incremental loads","nodes"],["Masking policies","lock"],["Fivetran syncs","flow"],["Dimensional models","star"],["Cost monitoring","clock"]];
+const art=(k,c)=>{const a=c[1];switch(k){
+ case"flow":return`<g stroke="${a}" stroke-width="6" fill="none" stroke-linecap="round"><path d="M70 150 C160 150 170 90 260 90"/><path d="M70 150 C160 150 170 210 260 210"/></g><circle cx="70" cy="150" r="30" fill="#D7E2EA"/><rect x="260" y="60" width="90" height="60" rx="18" fill="${a}"/><rect x="260" y="180" width="90" height="60" rx="18" fill="#D7E2EA" opacity=".85"/>`;
+ case"nodes":return[0,1,2,3,4].map(i=>`<circle cx="${70+i*70}" cy="${120+(i%2)*60}" r="${22+(i%3)*6}" fill="${i%2?a:"#D7E2EA"}"/>`).join("")+`<path d="M70 120 L140 180 L210 120 L280 180 L350 120" stroke="#D7E2EA" stroke-opacity=".4" stroke-width="4" fill="none"/>`;
+ case"dag":return`<g fill="none" stroke="#D7E2EA" stroke-opacity=".45" stroke-width="4"><path d="M110 90 L210 150 L320 150 M110 210 L210 150"/></g><rect x="60" y="66" width="100" height="48" rx="14" fill="${a}"/><rect x="60" y="186" width="100" height="48" rx="14" fill="${a}"/><rect x="170" y="126" width="80" height="48" rx="14" fill="#D7E2EA"/><rect x="280" y="126" width="90" height="48" rx="14" fill="${a}" opacity=".8"/>`;
+ case"doc":return`<rect x="120" y="50" width="140" height="180" rx="16" fill="#D7E2EA"/>${[0,1,2,3,4].map(i=>`<rect x="142" y="${80+i*26}" width="${96-(i%2)*30}" height="10" rx="5" fill="${a}" opacity=".7"/>`).join("")}<circle cx="300" cy="200" r="40" fill="${a}"/><path d="M285 200 l11 11 20 -22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ case"star":return`<rect x="170" y="120" width="80" height="60" rx="14" fill="${a}"/>${[[70,60],[330,60],[70,220],[330,220]].map(p=>`<path d="M210 150 L${p[0]} ${p[1]}" stroke="#D7E2EA" stroke-opacity=".4" stroke-width="4"/><rect x="${p[0]-40}" y="${p[1]-22}" width="80" height="44" rx="12" fill="#D7E2EA"/>`).join("")}<rect x="170" y="120" width="80" height="60" rx="14" fill="${a}"/>`;
+ case"check":return[0,1,2].map(i=>`<rect x="80" y="${70+i*58}" width="260" height="42" rx="21" fill="#D7E2EA" opacity="${1-i*.2}"/><circle cx="104" cy="${91+i*58}" r="13" fill="${a}"/><path d="M98 ${91+i*58} l5 5 9 -10" stroke="#fff" stroke-width="4" fill="none"/>`).join("");
+ case"bars":return[90,150,120,200,170,230].map((h,i)=>`<rect x="${70+i*48}" y="${250-h}" width="32" height="${h}" rx="10" fill="${i===5?a:"#D7E2EA"}" opacity="${i===5?1:.5+i*.08}"/>`).join("");
+ case"lock":return`<path d="M170 130 v-30 a40 40 0 0 1 80 0 v30" stroke="#D7E2EA" stroke-width="14" fill="none"/><rect x="140" y="128" width="140" height="110" rx="24" fill="${a}"/><circle cx="210" cy="176" r="14" fill="#D7E2EA"/><rect x="204" y="180" width="12" height="30" rx="6" fill="#D7E2EA"/>`;
+ default:return`<circle cx="210" cy="150" r="90" fill="none" stroke="#D7E2EA" stroke-width="10"/><path d="M210 150 V92 M210 150 L258 176" stroke="${a}" stroke-width="12" stroke-linecap="round"/><circle cx="210" cy="150" r="10" fill="#D7E2EA"/>`;}};
+const tile=(t,i)=>{const c=pal[i%pal.length];return`<div class="tile"><svg viewBox="0 0 420 270" role="img" aria-label="${esc(t[0])}"><defs><linearGradient id="g${i}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".55"/></linearGradient></defs><rect width="420" height="270" fill="${c[0]}"/><rect width="420" height="270" fill="url(#g${i})"/><g transform="translate(0 -14)">${art(t[1],c)}</g><text x="22" y="252" fill="#fff" font-family="Kanit,sans-serif" font-size="22" font-weight="500">${esc(t[0])}</text></svg></div>`;};
+const r1=document.getElementById("r1"),r2=document.getElementById("r2");
+const a1=tiles.slice(0,11),a2=tiles.slice(11);
+r1.innerHTML=[...a1,...a1,...a1].map((t,i)=>tile(t,i)).join("");
+r2.innerHTML=[...a2,...a2,...a2].map((t,i)=>tile(t,i+40)).join("");
+const mq=document.querySelector(".mq");
+
+
+/* data flow diagram */
+const srcs=["Oracle","SAP HANA","Amazon Athena","Amazon S3","Azure Data Factory","Fivetran"];
+const outs=["Regulatory reporting","Pharma analytics","Cortex PDF extraction","Power BI & Tableau"];
+const svg=document.getElementById("pipesvg");
+const pill=(x,y,w,h,label,o)=>`<g><rect x="${x+1.5}" y="${y+1.5}" width="${w-3}" height="${h-3}" rx="${h/2-1.5}" fill="#121c26" stroke="${o?"#a8e6ff":"#29B5E8"}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="15" font-weight="400" fill="#D7E2EA">${esc(label)}</text></g>`;
+const dot=(id,dur,delay,col)=>reduce?"":`<circle r="5" fill="${col}"><animateMotion dur="${dur}s" begin="-${delay}s" repeatCount="indefinite"><mpath href="#${id}" xlink:href="#${id}"/></animateMotion></circle>`;
+const core=(cx,cy,cw,ch,big)=>`<defs><linearGradient id="fcg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#29B5E8"/><stop offset="1" stop-color="#11567F"/></linearGradient><radialGradient id="fgl"><stop offset="0" stop-color="#29B5E8" stop-opacity=".35"/><stop offset="1" stop-color="#29B5E8" stop-opacity="0"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy}" rx="${cw}" ry="${ch*1.2}" fill="url(#fgl)"/><rect x="${cx-cw/2}" y="${cy-ch/2}" width="${cw}" height="${ch}" rx="24" fill="url(#fcg)"/><rect x="${cx-cw/2}" y="${cy-ch/2}" width="${cw}" height="${ch}" rx="24" fill="none" stroke="#a8e6ff" stroke-opacity=".6"/><g transform="translate(${cx} ${cy-(big?30:16)}) scale(${big?1:.7})" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M0 -18V18M-15.6 -9L15.6 9M-15.6 9L15.6 -9"/></g><text x="${cx}" y="${cy+(big?22:24)}" text-anchor="middle" font-size="${big?28:22}" font-weight="700" fill="#fff">Snowflake</text>${big?`<text x="${cx}" y="${cy+46}" text-anchor="middle" font-size="15" fill="#e6f8ff">modelled in dbt</text>`:""}`;
+const drawFlow=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ let paths="",nodes="",dots="",c="";
+ if(W>=760){
+  const pw=Math.min(200,W*.19),ph=40,ow=Math.min(240,W*.22);
+  const cx=W/2,cy=H/2,cw=Math.min(250,W*.22),ch=Math.min(190,H*.44);
+  srcs.forEach((s,i)=>{const y=(H-ph)*(i/(srcs.length-1));const sx=pw,sy=y+ph/2,ex=cx-cw/2,ey=cy-ch/2+ch*(i+1)/(srcs.length+1);
+   paths+=`<path id="ps${i}" d="M${sx} ${sy} C${(sx+ex)/2} ${sy} ${(sx+ex)/2} ${ey} ${ex} ${ey}" fill="none" stroke="#29B5E8" stroke-opacity=".4" stroke-width="2"/>`;
+   nodes+=pill(0,y,pw,ph,s,0);dots+=dot("ps"+i,3.2,i*.5,"#29B5E8")});
+  outs.forEach((s,i)=>{const y=H*.1+(H*.8-ph)*(i/(outs.length-1));const sx=cx+cw/2,sy=cy-ch/2+ch*(i+1)/(outs.length+1),ex=W-ow,ey=y+ph/2;
+   paths+=`<path id="po${i}" d="M${sx} ${sy} C${(sx+ex)/2} ${sy} ${(sx+ex)/2} ${ey} ${ex} ${ey}" fill="none" stroke="#a8e6ff" stroke-opacity=".45" stroke-width="2"/>`;
+   nodes+=pill(W-ow,y,ow,ph,s,1);dots+=dot("po"+i,3.2,1.6+i*.6,"#a8e6ff")});
+  c=core(cx,cy,cw,ch,true);
+ }else{
+  const gap=8,pw=(W-gap)/2,ph=36,cw=Math.min(240,W*.7),ch=84,cy=H/2;
+  srcs.forEach((s,i)=>{const x=(i%2)*(pw+gap),y=Math.floor(i/2)*(ph+gap);
+   paths+=`<path id="ps${i}" d="M${x+pw/2} ${y+ph} C${x+pw/2} ${cy-ch/2-30} ${W/2} ${cy-ch/2-40} ${W/2} ${cy-ch/2}" fill="none" stroke="#29B5E8" stroke-opacity=".4" stroke-width="2"/>`;
+   nodes+=pill(x,y,pw,ph,s,0);dots+=dot("ps"+i,2.6,i*.4,"#29B5E8")});
+  outs.forEach((s,i)=>{const x=(i%2)*(pw+gap),y=H-ph-(1-Math.floor(i/2))*(ph+gap);
+   paths+=`<path id="po${i}" d="M${W/2} ${cy+ch/2} C${W/2} ${cy+ch/2+40} ${x+pw/2} ${y-30} ${x+pw/2} ${y}" fill="none" stroke="#a8e6ff" stroke-opacity=".45" stroke-width="2"/>`;
+   nodes+=pill(x,y,pw,ph,s.replace("Cortex PDF extraction","PDF extraction"),1);dots+=dot("po"+i,2.6,1.4+i*.5,"#a8e6ff")});
+  c=core(W/2,cy,cw,ch,false);
+ }
+ svg.innerHTML=paths+dots+c+nodes;
+};
+const fro2=new ResizeObserver(()=>requestAnimationFrame(drawFlow));fro2.observe(svg);drawFlow();
+
+
+/* sticky nav, progress, active section */
+const prog=document.getElementById("prog"),snav=document.getElementById("snav"),heroEl=document.getElementById("top");
+const links=[...snav.querySelectorAll(".lk a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+const navTick=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+"%";
+ snav.classList.toggle("on",scrollY>heroEl.offsetHeight*.7);
+ let cur=-1;secs.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=i});
+ links.forEach((a,i)=>a.classList.toggle("act",i===cur))};
+addEventListener("scroll",navTick,{passive:true});navTick();
+
+/* count-up */
+const kio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;kio.unobserve(e.target);const n=+e.target.dataset.n,sf=e.target.dataset.s||"";if(reduce)return;let k=0;const t=setInterval(()=>{k++;e.target.textContent=k+(k>=n?sf:"");if(k>=n)clearInterval(t)},120);e.target.textContent=0})},{threshold:.6});
+document.querySelectorAll("[data-n]").forEach(el=>kio.observe(el));
+
+/* tagline word reveal */
+const tagEl=document.getElementById("tag");
+tagEl.innerHTML=tagEl.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="transition-delay:${(.45+i*.07).toFixed(2)}s">${esc(w)}</span>`).join(" ");
+requestAnimationFrame(()=>requestAnimationFrame(()=>tagEl.classList.add("on")));
+/* experience strip reveal */
+const cs=document.getElementById("cstrip");
+const csio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cs.classList.add("on");csio.disconnect()}})},{threshold:.25});csio.observe(cs);
+
+/* fade-in */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"50px"});
+document.querySelectorAll(".fade").forEach(el=>io.observe(el));
+
+/* fit name to width */
+const nm=document.getElementById("name");
+const fit=()=>{nm.style.fontSize="100px";const cs=getComputedStyle(nm.parentElement);const w=nm.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=nm.offsetWidth;nm.style.fontSize=Math.max(28,Math.floor(100*w/s*.58))+"px"};
+const fro=new ResizeObserver(()=>requestAnimationFrame(fit));fro.observe(nm.parentElement);document.fonts&&document.fonts.ready.then(fit);fit();
+
+/* char reveal */
+const an=document.getElementById("anim");
+const anT=an.textContent;
+an.innerHTML=`<span class="vh">${esc(anT)}</span><span aria-hidden="true">${[...anT].map(ch=>`<span>${esc(ch)}</span>`).join("")}</span>`;
+const chars=an.querySelectorAll("[aria-hidden] span");
+
+/* scroll effects */
+const cards=[...document.querySelectorAll(".card")];
+const tlEl=document.getElementById("tl"),tlf=document.getElementById("tlf"),jobs=[...tlEl.querySelectorAll(".job")];
+const onScroll=()=>{
+ const vh=innerHeight,y=scrollY;
+ const top=mq.getBoundingClientRect().top+y;
+ const off=(y-top+vh)*.3;
+ if(!reduce){r1.style.transform=`translateX(${off-1200}px)`;r2.style.transform=`translateX(${-off-200}px)`}
+ const tr=tlEl.getBoundingClientRect(),mark=vh*.65;
+ tlf.style.height=(reduce?tr.height-12:Math.min(tr.height-12,Math.max(0,mark-tr.top-6)))+"px";
+ jobs.forEach(j=>j.classList.toggle("lit",reduce||j.getBoundingClientRect().top+26<mark));
+ const r=an.getBoundingClientRect();
+ const start=vh*.8,end=vh*.2;
+ const prog=Math.min(1,Math.max(0,(start-r.top)/((start-end)+r.height)));
+ const lit=reduce?chars.length:Math.floor(prog*chars.length);
+ chars.forEach((c,i)=>{c.style.opacity=i<lit?1:.5});
+ if(!reduce){cards.forEach((c,i)=>{if(c.classList.contains("nostick"))return;const slot=c.parentElement.getBoundingClientRect();const target=1-(N-1-i)*.03;const p=Math.min(1,Math.max(0,-slot.top/(vh*.85)));c.style.transform=`scale(${1-(1-target)*p})`})}
+};
+let ticking=false;const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})}};
+const fitCards=()=>{cards.forEach(c=>{c.classList.remove("nostick");const t=parseFloat(getComputedStyle(c).top)||0;const fits=innerWidth>760&&c.offsetHeight+t+12<=innerHeight;c.classList.toggle("nostick",!fits);if(!fits)c.style.transform=""})};
+document.querySelectorAll(".more").forEach(btn=>btn.addEventListener("click",()=>{const c=btn.closest(".card");const o=c.classList.toggle("open");btn.setAttribute("aria-expanded",o);btn.textContent=o?"Hide details":"Show what I did";fitCards();req()}));
+const fitRoutes=()=>document.querySelectorAll(".route b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,s=b.scrollWidth;if(s>w&&w>0)b.style.fontSize=Math.max(11,parseFloat(getComputedStyle(b).fontSize)*w/s*.97)+"px"});
+const cro=new ResizeObserver(()=>requestAnimationFrame(()=>{fitRoutes();fitCards();req()}));cro.observe(document.body);fitRoutes();document.fonts&&document.fonts.ready.then(()=>{fitRoutes();fitCards()});
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("orientationchange",()=>setTimeout(()=>{fitCards();req()},300));fitCards();onScroll();
+
+/* magnet: mouse, pen and touch */
+const mag=document.getElementById("mag");
+let magActive=false;
+const release=()=>{magActive=false;mag.style.transition="transform .6s ease-in-out";mag.style.transform="translate3d(0,0,0)"};
+const pull=(x,y)=>{const b=mag.getBoundingClientRect(),pad=150;
+ const inside=x>b.left-pad&&x<b.right+pad&&y>b.top-pad&&y<b.bottom+pad;
+ if(inside){const dx=(x-(b.left+b.width/2))/3,dy=(y-(b.top+b.height/2))/3;magActive=true;mag.style.transition="transform .3s ease-out";mag.style.transform=`translate3d(${dx}px,${dy}px,0)`}
+ else if(magActive)release()};
+if(!reduce){
+ addEventListener("pointermove",e=>pull(e.clientX,e.clientY),{passive:true});
+ addEventListener("touchmove",e=>{const t=e.touches[0];if(t)pull(t.clientX,t.clientY)},{passive:true});
+ addEventListener("touchend",release,{passive:true});addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")release()},{passive:true});
+ if(!matchMedia("(hover:hover)").matches){const svgEl=mag.querySelector("svg");const t0=performance.now();const sway=now=>{if(!magActive){const k=(now-t0)/1000;svgEl.style.transform=`translate3d(${Math.sin(k*.9)*6}px,${Math.sin(k*1.3)*8}px,0) rotate(${Math.sin(k*.7)*1.5}deg)`}requestAnimationFrame(sway)};requestAnimationFrame(sway)}
+}
+
+/* mobile menu */
+const mb=document.getElementById("mb"),mp=document.getElementById("mpanel");
+mb.addEventListener("click",()=>{const o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Close menu":"Open menu")});
+mp.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mp.classList.remove("open");mb.setAttribute("aria-expanded","false")}));
+addEventListener("scroll",()=>{if(!snav.classList.contains("on")&&mp.classList.contains("open")){mp.classList.remove("open");mb.setAttribute("aria-expanded","false")}},{passive:true});
+
+/* copy */
+const cp=document.getElementById("cp");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("mail").textContent);cp.textContent="Copied"}catch(e){cp.textContent="Select & copy"}cp.classList.remove("pop");void cp.offsetWidth;cp.classList.add("pop");setTimeout(()=>{cp.textContent="Copy"},2000)});
+/* say hello */
+const hi=document.getElementById("hi"),ct=document.getElementById("contact");
+hi.setAttribute("aria-label",hi.textContent);
+hi.innerHTML=[...hi.textContent].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${ch===" "?"&nbsp;":esc(ch)}</span>`).join("");
+const hio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");hio.unobserve(e.target)}})},{threshold:.2});
+hio.observe(hi);hio.observe(ct);
+/* night mode */
+const md=document.getElementById("mode");
+const setMode=d=>{document.documentElement.classList.toggle("day",d);md.setAttribute("aria-pressed",String(!d));md.querySelector(".lb").textContent=d?"Light":"Dark";try{localStorage.setItem("ba-day",d?"1":"0")}catch(e){}};
+let day=false;try{day=localStorage.getItem("ba-day")==="1"}catch(e){}
+setMode(day);
+md.addEventListener("click",()=>setMode(!document.documentElement.classList.contains("day")));
+}
+</script>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){
+ html,body{overflow-x:hidden;max-width:100%}
+ .slot{min-height:0!important;margin-bottom:18px}
+ .card,.card.nostick{position:relative;top:auto;transform:none!important}
+ .pdg{margin:0 0 12px}
+}
+.badge{white-space:normal;text-align:left}
+@media(max-width:600px){
+ .cred-strip{justify-content:center;text-align:center}
+ .cred-strip .co,.cred-strip .badges{justify-content:center}
+ .cred-strip .co{gap:6px 20px}
+ .big{font-size:clamp(1.8rem,8vw,2.6rem)}
+ .imp .big{font-size:clamp(1.7rem,7.5vw,2.3rem)}
+ .foot{justify-content:center;text-align:center}
+ .it{align-items:flex-start}
+ .it .n{font-size:2rem;width:1.4em}
+ .pdg{margin:0 -6px 12px}
+ .cr{padding:16px}
+ .ci{width:44px;height:44px;border-radius:13px}
+ .job h3{font-size:1.25rem}
+ .topic b{font-size:1rem}
+}
+@media(max-width:380px){
+ .snav{padding:10px 14px}
+ .ctop{gap:8px 12px}
+ .pane{padding:16px}
+ .tl{padding-left:30px}.tl::before,.tlf{left:5px}.job::before{left:-31px;width:14px;height:14px}
+}
+@media(hover:none){
+ .cbtn{animation:btnglow 3s ease-in-out infinite}
+ .cbtn:active{transform:scale(.97)}
+ .job,.cr,.kpi,.tg{-webkit-tap-highlight-color:transparent}
+ .job:active,.cr:active,.kpi:active,.tg:active{transform:scale(.985)}
+}
+@keyframes btnglow{50%{box-shadow:0 4px 18px rgba(41,181,232,.55),4px 4px 12px #1a7fb5 inset}}
+@media(prefers-reduced-motion:reduce){.cbtn{animation:none}}
+/* say hello */
+.ct{position:relative;overflow:hidden}
+.ct>*{position:relative;z-index:1}
+.hi{display:inline-block;position:relative}
+.hi .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(10deg);transition:opacity .5s ease,transform .8s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*.06s)}
+.hi.on .ch{opacity:1;transform:none;animation:wave 3.6s ease-in-out calc(1.4s + var(--i)*.07s) infinite}
+@keyframes wave{0%,22%,100%{transform:none;color:#0C0C0C}11%{transform:translateY(-.14em);color:#1b8fc4}}
+.hi::after{content:"";position:absolute;left:8%;right:8%;bottom:-.12em;height:clamp(4px,.6vw,8px);border-radius:9px;background:linear-gradient(90deg,#11567F,#29B5E8,#a8e6ff);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.65,0,.35,1) .7s}
+.hi.on::after{transform:none}
+.plane{position:absolute!important;top:clamp(36px,5vw,72px);left:0;width:clamp(26px,3vw,38px);height:auto;opacity:0;pointer-events:none;z-index:2!important}
+.ct.on .plane{animation:fly 8s ease-in-out .9s infinite}
+@keyframes fly{0%{opacity:0;transform:translate(-8vw,70px) rotate(14deg)}8%{opacity:1}50%{transform:translate(48vw,-6px) rotate(-8deg)}92%{opacity:1}100%{opacity:0;transform:translate(104vw,50px) rotate(10deg)}}
+.way{position:relative;overflow:hidden;background:#fff;transition:opacity .7s ease var(--fd,0s),transform .7s cubic-bezier(.25,.1,.25,1) var(--fd,0s),box-shadow .3s}
+.way>div{flex:1 1 160px}
+.way::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(41,181,232,.16) 50%,transparent 60%);transform:translateX(-110%);pointer-events:none}
+.way.in::after{animation:sheen 5s ease 1.2s infinite}
+.way.in:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(17,86,127,.55);transition-delay:0s}
+.wi{flex:none;position:relative;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#a8e6ff,#29B5E8 50%,#11567F);box-shadow:0 6px 18px rgba(41,181,232,.35);opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .5s ease,transform .7s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--fd,0s) + .35s)}
+.way.in .wi{opacity:1;transform:none}
+.wi svg{width:26px;height:26px;overflow:visible}
+.wi .flap{transform-box:fill-box;transform-origin:center top}
+.way.in .flap{animation:flap 3.4s ease-in-out 1.4s infinite}
+@keyframes flap{0%,55%,100%{transform:none}25%,35%{transform:scaleY(-.9)}}
+.wi.mail i{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#ff5f57;border:2px solid #fff;transform:scale(0)}
+.way.in .wi.mail i{animation:popdot 3.4s ease-in-out 1.4s infinite}
+@keyframes popdot{0%,20%{transform:scale(0)}30%,80%{transform:scale(1)}100%{transform:scale(0)}}
+.wi.li b{font:800 20px/1 Kanit,sans-serif;color:#fff;opacity:1;letter-spacing:0}
+.way.in .wi.li{animation:lipulse 2.6s ease-in-out 1.4s infinite}
+@keyframes lipulse{50%{box-shadow:0 0 0 8px rgba(41,181,232,.15),0 6px 22px rgba(41,181,232,.5)}}
+.copy{transition:transform .2s,background .3s}
+.copy.pop{animation:cpop .5s cubic-bezier(.34,1.56,.64,1);background:#11567F;border-color:#11567F}
+@keyframes cpop{40%{transform:scale(1.12)}}
+@media(max-width:600px){.hi .ch{transform:translateY(.4em)}.wi{width:42px;height:42px}}
+#mail{white-space:nowrap;overflow-wrap:normal}
+body,.prj,.kpi,.job,.did,.tg,.cr,.snav,.mpanel,.tl::before{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+html.day{color-scheme:light;--bg:#f4f8fb;--ink:#0f1a24;--mute:#5a6876}
+html.day .snav{background:rgba(244,248,251,.88);border-color:#dbe5ec}
+html.day .snav .lk a:hover,html.day .snav .lk a.act{color:#0f1a24}
+html.day .mpanel{background:rgba(244,248,251,.97);border-color:#dbe5ec}
+html.day .mpanel a{border-color:#dbe5ec}
+html.day .mb{border-color:#b8c8d4}html.day .mb span{background:#0f1a24}
+html.day .tag .w{background-image:linear-gradient(100deg,#0f1a24 0%,#0f1a24 40%,#29B5E8 48%,#11567F 52%,#0f1a24 60%,#0f1a24 100%)}
+html.day .cred-strip{border-color:#dbe5ec}
+html.day .cred-strip .lbl,html.day .cred-strip .co{color:#0f1a24}
+html.day .badge{color:#11567F;background:#fff}
+html.day .flow .sub{color:#4b5b70}
+html.day .kpi{background:linear-gradient(160deg,#fff,#eaf4fa 75%);border-color:#d5e3ec}
+html.day .kpi p{color:#4b5b70}
+html.day .facts b{color:#0f1a24}
+html.day .card{background:#fff}
+html.day .did{background:#f3f7fa;border-color:#dbe5ec}
+html.day .did p{color:#3c4b58}
+html.day .did .role{color:#1d2a35}html.day .did .role b{color:#11567F}
+html.day .tools span{border-color:#c9d7e1;color:#4b5b70}
+html.day .more{background-image:linear-gradient(100deg,#0f1a24 0%,#0f1a24 35%,#11567F 45%,#29B5E8 50%,#11567F 55%,#0f1a24 65%,#0f1a24 100%)}
+html.day .more::after{-webkit-text-fill-color:#11567F;color:#11567F}
+html.day .more::before{background:conic-gradient(from var(--a),#c9d7e1 0deg,#29B5E8 70deg,#11567F 100deg,#c9d7e1 170deg,#c9d7e1 360deg)}
+html.day .tl::before{background:#d5e3ec}
+html.day .job{background:linear-gradient(160deg,#fff,#eef6fb 75%);border-color:#d5e3ec}
+html.day .job.lit{border-color:#9fd3ec}html.day .job.now{border-color:#29B5E8}
+html.day .job::before{background:#f4f8fb;border-color:#b8c8d4}
+html.day .job.lit::before{background:#29B5E8;border-color:#11567F}
+html.day .job .t{color:#1677b3}html.day .job p{color:#4b5b70}
+html.day .cr{background:#fff;box-shadow:0 10px 30px -18px rgba(17,86,127,.45)}
+html.day .cr::before{background:conic-gradient(from var(--a),#d5e3ec 0deg,#29B5E8 60deg,#11567F 90deg,#d5e3ec 150deg,#d5e3ec 360deg)}
+html.day .yr{background:#dbe5ec}
+html.day .tg{background:#fff;border-color:#d5e3ec}
+html.day .tg h4{color:#11567F}
+html.day .tg span{border-color:#c9d7e1;color:#1d2a35}
+html.day .wr .lead{color:#4b5b70}
+html.day .wr .ghost{border-color:#0f1a24}
+html.day .wr .ghost:hover{background:rgba(15,26,36,.06)}
+html.day .svc,html.day .ct{box-shadow:0 -20px 60px -30px rgba(17,86,127,.25)}
+html.day #mode{background:rgba(255,255,255,.92);color:#0f1a24;box-shadow:0 6px 18px rgba(17,86,127,.2)}
+#mode{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;align-items:center;gap:6px;height:36px;padding:0 11px 0 4px;border-radius:99px;border:1.5px solid #29B5E8;background:rgba(12,12,12,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#D7E2EA;font:500 10.5px Kanit,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:background .5s,color .5s;-webkit-tap-highlight-color:transparent}
+#mode .sw{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a8e6ff,#29B5E8 50%,#11567F);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+#mode .sw svg{width:15px;height:15px;grid-area:1/1;transition:opacity .3s,transform .4s}
+#mode .sun{opacity:0;transform:scale(.4)}
+html.day #mode .sw{transform:rotate(360deg)}
+html.day #mode .moon{opacity:0;transform:scale(.4)}
+html.day #mode .sun{opacity:1;transform:none}
+#mode:active{transform:scale(.96)}
+#mode:focus-visible{outline:2px solid #a8e6ff;outline-offset:3px}
+@media(max-width:380px){#mode .lb{display:none}#mode{padding:0 4px}}
+.more{position:relative;isolation:isolate;border-color:transparent;font-weight:600;background:linear-gradient(100deg,#D7E2EA 0%,#D7E2EA 35%,#a8e6ff 45%,#29B5E8 50%,#a8e6ff 55%,#D7E2EA 65%,#D7E2EA 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:mshine 3.5s ease-in-out infinite}
+.more::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),#2a3a46 0deg,#29B5E8 70deg,#a8e6ff 100deg,#2a3a46 170deg,#2a3a46 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:bspin 3s linear infinite;z-index:-1;pointer-events:none}
+.more::after{content:"\2193";display:inline-block;margin-left:10px;-webkit-text-fill-color:#a8e6ff;color:#a8e6ff;animation:mbob 1.4s ease-in-out infinite}
+.card.open .more::after{content:"\2191"}
+.more:active{transform:scale(.97)}
+@keyframes mshine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@keyframes mbob{50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.more,.more::before,.more::after{animation:none}.more{-webkit-text-fill-color:#D7E2EA;color:#D7E2EA}}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;align-content:start}
+.steps li .k{margin-bottom:0}
+.steps li h4{margin:0}
+.steps li p{grid-column:1/-1;margin-top:12px}
+@media(max-width:760px){.ctop{flex-wrap:nowrap;align-items:center;gap:14px}.ctop .ttl{flex:1 1 0}.ctop .n{flex:none;white-space:nowrap;font-size:clamp(1.8rem,8.5vw,2.4rem)}}
+.way{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 14px}
+.way .copy{grid-column:1/-1;width:100%}
+#mail{font-size:clamp(14px,1.25vw,16px)}
+@media(max-width:900px){.ways{grid-template-columns:minmax(0,1fr);max-width:560px}#mail{font-size:min(17px,4.3vw)}}
+@media(prefers-reduced-motion:reduce){.hi .ch,.wi{opacity:1!important;transform:none!important}.hi::after{transform:none}.plane{display:none}}
+/* recruiter-first section order */
+body{display:flex;flex-direction:column}
+.hero{order:1}.cred-strip{order:2}.imp{order:3}.prj{order:4}.xp{order:5}.flow{order:6}.mq{order:7}.about{order:8}.svc{order:9}.wr{order:10}.ct{order:11}
+.wr{background:var(--bg);border-radius:clamp(40px,5vw,60px) clamp(40px,5vw,60px) 0 0;margin-top:calc(-1 * clamp(40px,5vw,56px));position:relative;z-index:10;padding-top:clamp(72px,8vw,112px)}
+.wr .topics{text-align:left;margin:4px 0 28px}
+a.topic{text-decoration:none}
+a.topic:hover b{color:#29B5E8}
+/* hero role and relocation */
+.hrole{margin-top:clamp(8px,1.2vw,14px);font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(12px,1.4vw,18px);color:var(--ink)}
+.hrole span{color:var(--mute)}
+.reloc{display:inline-flex;align-items:center;gap:8px;margin-top:12px;border:1px solid #29B5E8;border-radius:99px;padding:6px 14px;font-size:clamp(11px,1.05vw,14px);letter-spacing:.04em;color:#a8e6ff;background:rgba(12,12,12,.55)}
+.reloc i{flex:none;width:8px;height:8px;border-radius:50%;background:#3ee08f;animation:ping 2s ease-out infinite}
+html.day .reloc{color:#11567F;background:#fff}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.cbtn.ghostb{background:rgba(12,12,12,.6);box-shadow:none}
+html.day .cbtn.ghostb{background:#11567F}
+@media(max-width:600px){.hrole span{display:none}.hrole{letter-spacing:.12em}.reloc{font-size:10.5px;padding:5px 11px}.hbtns{justify-content:flex-start}}
+/* calmer motion: keep hero, data flow, project cards and timeline */
+.plane{display:none!important}
+.hi.on .ch{animation:none}
+.way.in .flap,.way.in .wi.mail i,.way.in .wi.li{animation:none}
+.way.in::after,.cert.in::after{animation:none}
+.tag .w{animation:none}
+.cred-strip.on .badge{animation:none}
+.cr::before{animation:none}
+@media(hover:none){.cbtn{animation:none}}
+/* mobile and all-device layout fixes */
+html{overflow-x:hidden}
+.about,.hero{overflow-x:hidden;overflow-x:clip}
+.bar{padding-bottom:calc(clamp(28px,3.4vw,40px) + 48px)}
+@media(orientation:landscape) and (max-height:560px){
+ .hero{height:auto;min-height:0}
+ .obj{position:relative;left:auto;top:auto;bottom:auto;transform:none;margin:16px auto 0;width:min(34vw,52svh,320px)}
+ .bar{margin-top:0;padding-top:18px;padding-bottom:64px;flex-direction:column;align-items:center;text-align:center;gap:14px}
+ .tag{max-width:40ch;text-align:center}
+ .hbtns{justify-content:center}
+}
+.hbtns .cbtn{min-width:170px;text-align:center}
+#mode{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.nav{padding-top:max(clamp(22px,3vw,32px),env(safe-area-inset-top,0px))}
+@media(max-width:1024px) and (orientation:portrait){
+ .hero{height:auto;min-height:0}
+ .obj{position:relative;left:auto;top:auto;bottom:auto;transform:none;margin:clamp(20px,4vh,40px) auto 0;width:min(62vw,40svh,420px)}
+ .bar{margin-top:0;padding-top:clamp(20px,3vh,32px);flex-direction:column;align-items:center;text-align:center;gap:18px}
+ .tag{max-width:32ch;text-align:center;font-size:clamp(.9rem,2.6vw,1.3rem)}
+ .hbtns{justify-content:center}
+}
+@media(max-width:639px) and (orientation:portrait){
+ .hbtns{width:100%;justify-content:center;flex-wrap:nowrap}
+ .hbtns .cbtn{flex:1 1 0;min-width:0;max-width:220px;padding:14px 10px;font-size:12px;letter-spacing:.1em}
+}
+@media(max-width:600px){
+ .snav .cbtn{padding:8px 14px;font-size:11px;letter-spacing:.08em}
+ .snav .nm{font-size:15px}
+ .mb{width:40px;height:40px}
+ #mode{left:10px;height:40px;padding:0 5px}
+ #mode .lb{display:none}
+ #mode .sw{width:30px;height:30px}
+ .cred-strip .co{font-size:clamp(17px,5vw,22px)}
+ .badge{font-size:13px;padding:6px 12px}
+ .kpi{padding:20px 22px}
+}
+@media(max-width:360px){.hbtns{flex-wrap:wrap}.hbtns .cbtn{flex:1 1 100%;max-width:none}.snav .cbtn{display:none}}
+/* high-contrast fallback for gradient text */
+@media(forced-colors:active){.hh,.tag .w,.more{-webkit-text-fill-color:CanvasText;color:CanvasText;background:none}}
+</style>
+</body>
+</html>
